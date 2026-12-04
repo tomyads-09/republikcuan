@@ -76,3 +76,9 @@
   to = "/usaha-ai/"
   status = 301
   force = true
+
+# --- Video hero di beranda hanya dekorasi, bukan halaman tonton: jangan diindeks sebagai video ---
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
