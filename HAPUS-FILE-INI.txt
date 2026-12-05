@@ -1,0 +1,6 @@
+Hapus file/folder berikut dari repo GitHub (duplikat / sisa):
+
+aplikasi/usaha-ai.html
+assets/layanan/index.html
+rc-news-24.html
+mnt/   (seluruh folder, isinya sisa hasil kerja lama)

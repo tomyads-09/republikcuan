@@ -82,3 +82,16 @@
   for = "/assets/video/*"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# --- Skrip build internal tidak perlu dibuka publik ---
+[[redirects]]
+  from = "/render_pdf.py"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/ebook/*.py"
+  to = "/404.html"
+  status = 404
+  force = true
