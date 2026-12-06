@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://republikcuan.web.id/artikel/">
 <meta property="og:title" content="Artikel Cara Menghasilkan Uang — Republik Cuan">
 <meta property="og:description" content="Kumpulan artikel praktis cara menghasilkan uang: kerja online, bisnis sampingan, aplikasi penghasil uang, dan AI. Cocok untuk pemula.">
-<meta property="og:image" content="https://republikcuan.web.id/assets/images/logo.png">
+<meta property="og:image" content="https://republikcuan.web.id/assets/images/og-republikcuan.jpg">
 <!-- Open Graph & Twitter -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Republik Cuan">
@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Artikel Cara Menghasilkan Uang — Republik Cuan">
 <meta name="twitter:description" content="Kumpulan artikel praktis cara menghasilkan uang: kerja online, bisnis sampingan, aplikasi penghasil uang, dan AI. Cocok untuk pemula.">
-<meta name="twitter:image" content="https://republikcuan.web.id/assets/images/logo.png">
+<meta name="twitter:image" content="https://republikcuan.web.id/assets/images/og-republikcuan.jpg">
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -273,14 +273,14 @@
           <div class="side-box">
             <h3>Kategori</h3>
             <ul class="side-list">
-              <li><a href="?kategori=ide-bisnis">Ide Bisnis</a></li>
-              <li><a href="?kategori=kerja-online">Kerja Online</a></li>
-              <li><a href="?kategori=pemasaran">Pemasaran</a></li>
-              <li><a href="?kategori=legalitas-usaha">Legalitas Usaha</a></li>
-              <li><a href="?kategori=tips-ai">Tips AI</a></li>
-              <li><a href="?kategori=aplikasi-cuan">Aplikasi Cuan</a></li>
-              <li><a href="?kategori=kelola-uang">Kelola Uang</a></li>
-              <li><a href="?kategori=khazanah-inspirasi">Khazanah Inspirasi</a></li>
+              <li><a href="#ide-bisnis">Ide Bisnis</a></li>
+              <li><a href="#kerja-online">Kerja Online</a></li>
+              <li><a href="#pemasaran">Pemasaran</a></li>
+              <li><a href="#legalitas-usaha">Legalitas Usaha</a></li>
+              <li><a href="#tips-ai">Tips AI</a></li>
+              <li><a href="#aplikasi-cuan">Aplikasi Cuan</a></li>
+              <li><a href="#kelola-uang">Kelola Uang</a></li>
+              <li><a href="#khazanah-inspirasi">Khazanah Inspirasi</a></li>
             </ul>
           </div>
           <div class="side-box">
@@ -306,7 +306,7 @@
     </div>
     <div>
       <h2>Kategori</h2>
-      <a href="?kategori=ide-bisnis">Ide Bisnis</a><a href="?kategori=kerja-online">Kerja Online</a><a href="?kategori=pemasaran">Pemasaran</a><a href="?kategori=legalitas-usaha">Legalitas Usaha</a><a href="?kategori=tips-ai">Tips AI</a><a href="?kategori=aplikasi-cuan">Aplikasi Cuan</a><a href="?kategori=kelola-uang">Kelola Uang</a><a href="?kategori=khazanah-inspirasi">Khazanah Inspirasi</a>
+      <a href="#ide-bisnis">Ide Bisnis</a><a href="#kerja-online">Kerja Online</a><a href="#pemasaran">Pemasaran</a><a href="#legalitas-usaha">Legalitas Usaha</a><a href="#tips-ai">Tips AI</a><a href="#aplikasi-cuan">Aplikasi Cuan</a><a href="#kelola-uang">Kelola Uang</a><a href="#khazanah-inspirasi">Khazanah Inspirasi</a>
     </div>
     <div>
       <h2>Tentang</h2>
@@ -319,13 +319,15 @@
 </footer>
 <script src="../assets/js/main.js"></script>
 <script>
-  // Auto-filter from ?kategori= query param
-  var params = new URLSearchParams(location.search);
-  var kat = params.get('kategori');
-  if (kat) {
-    var pill = document.querySelector('.pill[data-filter="'+kat+'"]');
+  // Auto-filter dari #kategori (atau ?kategori= untuk link lama)
+  function applyKategori() {
+    var kat = location.hash.replace('#', '') || new URLSearchParams(location.search).get('kategori');
+    if (!kat) return;
+    var pill = document.querySelector('.pill[data-filter="' + kat + '"]');
     if (pill) pill.click();
   }
+  applyKategori();
+  window.addEventListener('hashchange', applyKategori);
 </script>
 </body>
 </html>
